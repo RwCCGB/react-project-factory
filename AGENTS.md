@@ -22,16 +22,14 @@ Ask only for a value that is genuinely missing and cannot be safely inferred. Sh
 - Git.
 - GitHub CLI (`gh`), authenticated with permission to create repositories.
 
+The factory supports macOS and Windows. Use shell-neutral, single-line commands where possible. On Windows, commands are expected to run from PowerShell or the VS Code terminal.
+
 ## Create and publish
 
 From this repository, run:
 
 ```bash
-npm run create -- \
-  --repo-name "<repo-name>" \
-  --project-name "<Project Name>" \
-  --description "<description>" \
-  --destination "<parent-directory>"
+npm run create -- --repo-name "<repo-name>" --project-name "<Project Name>" --description "<description>" --destination "<parent-directory>"
 ```
 
 The command scaffolds the application, installs dependencies, applies this factory's templates, validates the result, initializes `main`, creates the initial commit, creates a private GitHub repository, and pushes `main`.

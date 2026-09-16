@@ -104,7 +104,21 @@ Options:
 function run(command, args, cwd, options = {}) {
   const display = [command, ...args].join(' ')
   console.log(`\n> ${display}`)
-  execFileSync(command, args, { cwd, stdio: 'inherit', ...options })
+
+  if (isWindows && command === 'npm') {
+    execFileSync(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', 'npm', ...args], {
+      cwd,
+      stdio: 'inherit',
+      ...options,
+    })
+    return
+  }
+
+  execFileSync(command, args, {
+    cwd,
+    stdio: 'inherit',
+    ...options,
+  })
 }
 
 function runAndCapture(command, args, cwd) {
@@ -120,8 +134,12 @@ function verifyGitHubAccess(options) {
     execFileSync('gh', ['--version'], { cwd: factoryRoot, stdio: 'ignore' })
   } catch {
     throw new Error(
-      'GitHub CLI is required because GitHub publishing is enabled. Install it with `brew install gh`, then run `gh auth login`. Use --local-only only when you deliberately do not want a GitHub repository.',
-    )
+      `GitHub CLI is required because GitHub publishing is enabled. Install it with ${
+        isWindows
+          ? '`winget install --id GitHub.cli --source winget`'
+          : '`brew install gh`'
+      }, then run \`gh auth login\`. Use --local-only only when you deliberately do not want a GitHub repository.`,
+          )
   }
 
   try {

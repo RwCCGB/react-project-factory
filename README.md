@@ -33,6 +33,19 @@ brew install gh
 gh auth login
 ```
 
+On Windows
+```bash
+winget install --id GitHub.cli --source winget
+gh auth login
+```
+
+
+For maximum compatibility, change the multiline project command to one line:
+
+```bash
+npm run create -- --repo-name "mortgage-case-viewer" --project-name "Mortgage Case Viewer" --description "Review the key facts for a mortgage case."
+```
+
 ## Create a project
 
 ```bash

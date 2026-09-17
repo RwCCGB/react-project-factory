@@ -27,6 +27,7 @@ export function parseArguments(argv) {
     ['--destination', 'destination'],
     ['--visibility', 'visibility'],
     ['--github-owner', 'githubOwner'],
+    ['--github-team', 'githubTeam'],
   ])
 
   for (let index = 0; index < argv.length; index += 1) {
@@ -93,6 +94,7 @@ Options:
   --github                 Create and push to GitHub (default; retained for clarity)
   --local-only             Create locally without creating a GitHub repository
   --github-owner <owner>   GitHub user or organization
+  --github-team <team>     Organisation team granted access to the repository (requires --github-owner)
   --visibility <value>     private (default), public, or internal
   --no-git                 Do not initialize or commit a local repository
   --skip-install           Do not install dependencies; also skips validation
@@ -280,11 +282,24 @@ function initializeGit(target) {
 
 function createGitHubRepository(target, options) {
   const repository = githubRepositoryName(options)
-  run(
-    'gh',
-    ['repo', 'create', repository, `--${options.visibility}`, '--source', '.', '--remote', 'origin', '--push'],
-    target,
-  )
+  const args = [
+    'repo',
+    'create',
+    repository,
+    `--${options.visibility}`,
+    '--source',
+    '.',
+    '--remote',
+    'origin',
+    '--push', 
+  ]
+
+  if (options.githubTeam) {
+    args.push('--team', options.githubTeam)
+  }
+
+  run('gh', args, target)
+
   return runAndCapture('gh', ['repo', 'view', repository, '--json', 'url', '--jq', '.url'], target)
 }
 

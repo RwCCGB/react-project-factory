@@ -9,6 +9,7 @@ export const REPO_NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 export const VISIBILITIES = new Set(['private', 'public', 'internal'])
 
 const factoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const isWindows = process.platform === 'win32'
 
 export function parseArguments(argv) {
   const options = {
